@@ -1,0 +1,68 @@
+﻿Script,Current figure or method,Analysis
+B_cells/01_Bcell_functional_modules.ipynb,Figure 3P/Q and Figure S8F/G,B-cell and plasma-cell functional modules
+B_cells/02_antigen_presentation_costimulation.ipynb,Figure S8D/E (module scores),B-cell presentation and costimulation signatures
+B_cells/03_B_plasma_sample_abundance.ipynb,Figure 3L cohort abundance; B/plasma composition,B and plasma-cell sample abundance
+B_cells/04_paired_B_plasma_plot.R,Figure 3M paired display,Paired B/plasma abundance plotting helper
+Bulk_survival/01_myeloid_ssgsea_survival.R,Figure 4O,Myeloid ssGSEA scores and survival models
+Bulk_survival/02_myeloid_OS_forest.R,Figure 4O,Overall survival forest plot for four myeloid subsets
+Bulk_survival/03_PCI_atezolizumab_optimal_cutoff.R,Figure 4P,PCI survival stratification in the atezolizumab arm
+Bulk_survival/04_CEBPD_stratified_treatment_survival.ipynb,Figure S12C,CEBPD-stratified treatment survival in IMpower133
+Bulk_survival/05_CEBPD_targets_treatment_interaction.R,Figure S14A,Treatment-by-expression interactions for CEBPD-associated genes
+Bulk_survival/06_GDF15_stratified_treatment_survival.ipynb,Figure 6F,GDF15-stratified treatment survival
+Bulk_validation/01_AhR_lymphocyte_correlations.R,Figure S11C–D,AhR and lymphocyte signatures in three bulk cohorts
+Composition/01_major_lineage_abundance.ipynb,Supporting analysis of major-lineage abundance within SCLC,Major-lineage abundance comparisons
+Composition/02_paired_major_lineage_abundance.ipynb,Supporting analysis of paired major-lineage abundance within SCLC,Paired major-lineage abundance
+Fibroblast/01_CAF_barrier_signature.ipynb,Figure 2C; barrier AddModuleScore,Single-cell CAF barrier signature
+Fibroblast/02_CAF_sample_abundance.ipynb,Main/supplementary lineage abundance; unmatched comparisons,CAF sample abundance
+H446/01_CEBPD_OE_DEG_rank_plot.R,Figure 6B,H446 CEBPD-overexpression differential-expression rank plot
+H446/02_selected_GO_Hallmark_plot.R,Figure 6A,Selected GO and Hallmark enrichment terms in H446 cells
+H446/03_GO_Hallmark_all_significant_DEGs.R,Figure 6A enrichment input,GO/Hallmark ORA without top100
+Myeloid/01_hub_chemokine_enzyme_coexpression.ipynb,Figure 4I/J,Myeloid chemokine–enzyme coexpression
+Myeloid/02_DC_sample_abundance.ipynb,Main/supplementary lineage abundance; unmatched comparisons,Dendritic-cell sample abundance
+Myeloid/03_myeloid_sample_abundance.ipynb,Main/supplementary lineage abundance; unmatched comparisons,Myeloid sample abundance
+Myeloid/SCENIC/01_export_myeloid_counts.R,Figure 4K; myeloid SCENIC,Myeloid count export for SCENIC
+Myeloid/SCENIC/02_counts_to_loom.py,Myeloid SCENIC,Convert myeloid counts to Loom
+Myeloid/SCENIC/03_pyscenic_myeloid.sh,Myeloid SCENIC,Myeloid pySCENIC commands
+Myeloid/SCENIC/04_hub_regulon_activity.ipynb,Figure 4K upstream; Full_maximum is an author-curated table,Regulon activity and inferred targets in the myeloid hub
+Myeloid/SCENIC/05_regulatory_matrix_12TF.ipynb,Figure 4K,Myeloid regulon activity and predicted target matrix
+Preprocessing/01_decontX.R,STAR Methods ambient RNA correction,DecontX ambient RNA removal
+Preprocessing/02_DoubletFinder.R,STAR Methods doublet removal,DoubletFinder doublet detection and singlet selection
+Preprocessing/03_Scanpy_QC_graph_and_annotation.ipynb,Initial joint SCLC and NSCLC preprocessing and lineage annotation (separate from the final Figure 1B UMAP),"Scanpy QC, BBKNN, subsequent standard-neighbors graph and lineage annotation"
+Preprocessing/CNV/01_infercnvpy_sample_example.ipynb,CNV inference and malignant-cell identification,Historical per-sample infercnvpy workflow
+Quality_assessment/01_ROGUE_lineage_homogeneity.ipynb,Figure S2 lineage homogeneity,ROGUE lineage homogeneity
+Spatial/00_GSVA_immune_signatures.ipynb,Figure 6E upstream signature fields,Spatial GSVA immune signatures including Exhaustion and T_Cell
+Spatial/01_barrier_GSVA.ipynb,Figure 2A upstream barrier score,Spatial barrier GSVA
+Spatial/02_RCTD_pan_immune_interface.ipynb,Figure 2A,RCTD pan-immune interface classification
+Spatial/03_NK_PVR_TIGIT_CD226.ipynb,Figure 2Q/R,NK-associated PVR–TIGIT/CD226 spatial scores
+Spatial/04_NK_endothelial_colocalization.ipynb,Figure S5F,Endothelial–NK abundance co-localization
+Spatial/05_STI_myeloid_lymphocyte.ipynb,Figure 4M and Figure S11E/F (STI calculation),Myeloid–lymphocyte spatial trap index
+Spatial/06_metabolic_and_lymphocyte_GSVA.ipynb,Figure 4L; S10D; upstream of Figure 4N and S11A/B,Spatial metabolic and lymphocyte signature scores
+Spatial/07_myeloid_hub_distance_gradients.ipynb,Figure 4N; S11A/B,Distance-binned signatures around myeloid hubs
+Spatial/08_CEBPD_core_Tcell_distance.ipynb,Figure 6E,T-cell exhaustion versus distance to CEBPD tumor cores
+Spatial/09_GDF15_Tcell_colocalization.ipynb,Figure S14E/F,GDF15-associated tumor signal and T-lineage colocalization
+Spatial/RCTD/01_export_cell_annotations.ipynb,RCTD reference construction,Export fine cell annotations for RCTD
+Spatial/RCTD/02_prepare_count_reference.ipynb,RCTD reference construction,Prepare sparse RCTD reference counts
+Spatial/RCTD/03_run_RCTD.ipynb,RCTD deconvolution,RCTD deconvolution
+Spatial/RCTD/04_attach_RCTD_proportions.ipynb,Shared spatial input for downstream analyses,Attach normalized RCTD proportions
+Stromal_endothelial/01_endothelial_functional_markers.ipynb,Figure 2 endothelial marker analysis,Endothelial functional marker modules
+Stromal_endothelial/02_endothelial_sample_abundance.ipynb,Main/supplementary lineage abundance; unmatched comparisons,Endothelial sample abundance
+Stromal_endothelial/03_endothelial_NK_PVR_CellChat.Rmd,Figure 2O,CellChat-inferred endothelial–NK PVR–TIGIT and PVR–CD226 interactions
+T_NK/01_T_state_scores_EDI_density.ipynb,Figure 3F–I; Figure S7B/C,"T-cell state scores, EDI and density maps"
+T_NK/02_T_function_scores_and_markers.ipynb,"Figure 3J–K; S7B(helper), S7A","T-cell cytotoxicity, helper licensing and marker expression"
+T_NK/03_T_NK_sample_abundance.ipynb,Main/supplementary lineage abundance; unmatched comparisons,T/NK sample abundance
+T_NK/04_CD8_RNA_velocity.ipynb,Figure S7D,"CD8 RNA velocity on UMAP for TN, ICT_NR, and ICT_R"
+T_NK/SCENIC/01_export_Tcell_counts.R,Figure S7E/F; T-cell SCENIC,T-cell count export for SCENIC
+T_NK/SCENIC/02_counts_to_loom.py,T-cell SCENIC,Convert T-cell counts to Loom
+T_NK/SCENIC/03_pyscenic_Tcells.sh,T-cell SCENIC,T-cell pySCENIC commands
+T_NK/SCENIC/04_Tex_regulon_heatmaps.ipynb,Figure S7E/F,Regulon activity in CXCL13 T-cell states
+Tumor/01_CEBPD_SQSTM1_sample_correlation.R,Supporting analysis for Figure 6,Sample-level CEBPD-SQSTM1 correlation in TN and Post_ICT tumors
+Tumor/02_CytoSig_sample_activity.ipynb,Figure 5D,Sample-level CytoSig activity from the historical tumor cohort
+Tumor/03_selected_gene_sample_expression.ipynb,Figure 6C,Sample-level tumor expression from the historical three-group source
+Tumor/04_p62_stress_programs_TN_Post_ICT.R,Figure S13B,Tumor p62-related stress-program scores in TN and Combined
+Tumor/05_TNF_NFKB_DEG_GSEA.ipynb,Figure 5C,TNF/NFKB DEG-to-GSEA
+Tumor/SCENIC/01_TN_Post_ICT_RSS_and_sample_summaries.R,Figure 5A/B; Figure S12A/B,Tumor regulon specificity and sample-level summaries in TN and Post_ICT
+Tumor/SCENIC/02_TF_heatmaps_and_selected_figures.R,Figure 5A/B; Figure S12A/B,Tumor TF heatmaps and sample-level plots
+Tumor/SCENIC/Upstream/01_export_full_and_subsample_counts.R,Figure 5A/B and S12; upstream of tumor_full_SCENIC.loom,Tumor SCENIC full and subsampled count exports
+Tumor/SCENIC/Upstream/02_full_and_subsample_counts_to_loom.py,Tumor SCENIC input conversion,Convert tumor count exports to Loom
+Tumor/SCENIC/Upstream/03_subsample_GRN_full_AUCell.sh,Figure 5A/B and S12; tumor_full_SCENIC.loom generation,Infer tumor regulons on sampled cells and score full-cell input
+Tumor/06_Hypoxia_cell_level.R,Figure 5E,Cell-level HALLMARK_HYPOXIA scoring and TN versus Post_ICT comparison

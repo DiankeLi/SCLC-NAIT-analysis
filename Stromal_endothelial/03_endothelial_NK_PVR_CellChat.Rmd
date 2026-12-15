@@ -1,0 +1,71 @@
+---
+title: "Figure 2O | Endothelial–NK PVR interactions"
+output: html_notebook
+---
+![Figure 2O reference panel supplied by the author.](Figure2O_manuscript_reference.png)
+
+```{r setup, include=FALSE}
+cellchat_path <- Sys.getenv("FIG2O_CELLCHAT_RDATA")
+seurat_path <- Sys.getenv("FIG2O_SEURAT_RDS")
+```
+
+```{r pvr-bubble, eval=nzchar(cellchat_path) || nzchar(seurat_path), fig.width=8, fig.height=4}
+library(CellChat)
+library(ggplot2)
+
+senders <- c("VenECs-C11_IL6", "CapECs-C1_ESM1", "VenECs-C9_IGFBP5")
+receivers <- c("NK-C1_CX3CR1", "NK-C2_IFNG", "NK-C5_XCL1", "NK-C6_KLRG1")
+pairs <- data.frame(interaction_name = c("PVR_TIGIT", "PVR_CD226"))
+
+check_groups <- function(groups) {
+  missing_groups <- setdiff(c(senders, receivers), groups)
+  if (length(missing_groups) > 0L) {
+    stop("Missing Figure 2O cell groups: ", paste(missing_groups, collapse = ", "))
+  }
+}
+
+if (nzchar(cellchat_path) && nzchar(seurat_path)) {
+  stop("Provide one Figure 2O input.")
+}
+
+if (nzchar(cellchat_path)) {
+  saved <- new.env()
+  load(cellchat_path, envir = saved)
+  cellchat <- saved$cellchat
+  if (!inherits(cellchat, "CellChat")) stop("Expected a saved CellChat object named cellchat.")
+} else {
+  library(Seurat)
+  seurat_input <- readRDS(seurat_path)
+  Idents(seurat_input) <- "celltype"
+  check_groups(unique(as.character(Idents(seurat_input))))
+
+  set.seed(42)
+  sclc_sub <- subset(seurat_input, downsample = 3000)
+  data.input <- GetAssayData(sclc_sub, assay = "RNA", layer = "data")
+  labels <- Idents(sclc_sub)
+  meta <- data.frame(group = labels, row.names = names(labels))
+
+  cellchat <- createCellChat(object = data.input, meta = meta, group.by = "group")
+  cellchat@DB <- CellChatDB.human
+  cellchat <- subsetData(cellchat)
+  cellchat <- identifyOverExpressedGenes(cellchat, thresh.pc = 0, thresh.fc = 0, thresh.p = 1)
+  cellchat <- identifyOverExpressedInteractions(cellchat)
+  cellchat <- computeCommunProb(cellchat, type = "truncatedMean", trim = 0, raw.use = TRUE)
+  cellchat <- filterCommunication(cellchat, min.cells = 3)
+  cellchat <- aggregateNet(cellchat)
+}
+
+check_groups(levels(cellchat@idents))
+figure_2o <- netVisual_bubble(
+  cellchat,
+  sources.use = senders,
+  targets.use = receivers,
+  pairLR.use = pairs,
+  angle.x = 45,
+  remove.isolate = TRUE,
+  title.name = ""
+)
+print(figure_2o)
+ggsave("PVR.TIGIT.CD226.Top3.NK.pdf", plot = figure_2o, width = 8, height = 4)
+```
+

@@ -1,0 +1,2 @@
+"comparison","unit","n_cells_TN","n_cells_Post_ICT","n_samples_TN","n_samples_Post_ICT","mean_TN","mean_Post_ICT","sd_TN","sd_Post_ICT","pooled_sd","cohens_d","wilcoxon_W_TN","wilcoxon_p","p_display","median_TN"
+"Post_ICT - TN","cell",153295,91633,30,18,0.0697004333110986,0.084316759483309,0.0695525835266329,0.0688011802895308,0.0692724219216602,0.210997764575633,6073525877,0,"p < 2.22e-16",0.0592600114592665
